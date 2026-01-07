@@ -1,0 +1,64 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+.venv
+venv/
+ENV/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# VS Code
+# =========================
+.vscode/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# PyTorch / ML Artifacts
+# =========================
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+
+# =========================
+# Temporary / logs
+# =========================
+*.tmp
+*.log
+logs/
+runs/
+
+# =========================
+# Explicit test files (ignore)
+# =========================
+test.ipynb
+test1.py
+test2.py
+
+# =========================
+# Gutenberg handling
+# =========================
+# Keep gutenberg_data_extraction/
+# Ignore ONLY the nested gutenberg folder
+gutenberg_data_extraction/gutenberg/
+
+# =========================
+# Fine-tuning data prep handling
+# =========================
+# Keep fine_tuning_data_prep/
+# Ignore ONLY .txt files inside it (any depth)
+fine_tuning_data_prep/**/*.txt
