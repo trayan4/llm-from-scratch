@@ -1,14 +1,17 @@
-Building a GPT-style Language Model from Scratch (PyTorch):
+Overview:
+
 This project implements a decoder-only Transformer language model trained from scratch using PyTorch, inspired by Sebastian Raschka’s Build a Large Language Model from Scratch.
 The model is pretrained on public-domain Project Gutenberg books and tokenized using the GPT-2 tokenizer (tiktoken). After pretraining, the model is instruction fine-tuned (Mini-InstructGPT style) on a curated dataset of instruction–response examples.
 
-The goal of this project is educational and experimental:
+Goal of the project:
+
 • Understand how GPT-style LLMs work internally
 • Implement training, evaluation, and generation from first principles
 • Validate scaling behavior when moving from tiny datasets to larger corpora
 • Explore supervised instruction fine-tuning on top of a pretrained base model
 
 🔧 Features:
+
 • Decoder-only Transformer architecture (GPT-style)
 • GPT-2 BPE tokenizer via tiktoken
 • Sliding-window causal language modeling for pretraining
@@ -23,32 +26,10 @@ The goal of this project is educational and experimental:
     · Classification
     · Reasoned formatting
 
-📂 Project Structure:
-.
-.
-├── checkpoints/
-├── fine_tuning_data_prep/
-│   ├── 1_fine_tuning_data_cleaning.ipynb
-│   ├── 2_fine_tuning_data_deduplication.ipynb
-│   ├── 3_fine_tuning_data_normalization.ipynb
-│   ├── fine_tuning.py
-│   ├── .txt files
-├── gutenberg_data_extraction/
-│   ├── get_gutenberg_data.py
-│   ├── preprocess_gutenberg_data.ipynb
-│   └── gutenberg/
-│       ├── raw/
-│       └── cleaned/
-├── attention_mechanism.py
-├── data_preparation.py
-├── model_training.py
-├── text_generation.py
-├── transformer_arch.py
-└── llm_from_scratch.ipynb          # main pipeline
-
-
 📚 Dataset:
-Pretraining
+
+Pretraining:
+
 • Source: Project Gutenberg (public domain)
 • Books used:
     · Pride and Prejudice
@@ -60,6 +41,7 @@ Pretraining
     ~1.47M tokens (GPT-2 tokenizer)
 
 Instruction Fine-Tuning:
+
 • Data source: Synthetic instruction–response data generated with ChatGPT
 • Instruction format:
     Instruction:
@@ -72,6 +54,7 @@ Instruction Fine-Tuning:
     <expected response>
 
 Task distribution (target):
+
 • Generation
 • Transformation
 • Extraction
@@ -79,6 +62,7 @@ Task distribution (target):
 • Reasoned formatting
 
 Processing steps applied:
+
 • Merging multiple task-specific .txt files
 • Exact and near-duplicate removal
 • Instruction stem capping
@@ -88,13 +72,16 @@ Processing steps applied:
 **Loss masking ensures only Output tokens contribute to training loss
 
 🚀 Training:
+
 Pretraining:
+
 • Objective: Causal language modeling
 • Optimizer: AdamW
 • Context length: configurable via GPT_CONFIG_124M
 • Device: CPU (MacBook Air M1)
 
 Instruction Fine-Tuning:
+
 • Objective: Supervised instruction following
 • Base model: Pretrained GPT checkpoint
 • Loss: CrossEntropyLoss with ignore_index = -100
@@ -103,6 +90,7 @@ Instruction Fine-Tuning:
 • Supports checkpointing per epoch
 
 🧪 Inference:
+
 After fine-tuning, the model can:
 • Continue literary passages
 • Perform extraction tasks
@@ -115,6 +103,7 @@ Generation is performed using:
 • Autoregressive decoding
 
 ⚠️ Notes:
+
 • This project is not intended to reproduce GPT-2 performance
 • Training is slow on CPU by design
 • Instruction-following quality is limited by dataset size and compute
